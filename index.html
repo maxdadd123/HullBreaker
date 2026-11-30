@@ -198,7 +198,7 @@ const SHIPS={
  corvette:{name:'Corvette',tier:2,col:'#c2c8ce',hp:220,sh:90,spd:270,rate:.22,dmg:11,bs:680,shots:1,spread:0,desc:'Escort corvette that hunts with depth charges.',r:18,dc:{n:3,cd:4.5,dmg:60}},
  gunboat:{name:'Gunboat',tier:2,col:'#a68a64',hp:260,sh:80,spd:230,rate:.5,dmg:30,bs:640,shots:1,spread:0,desc:'River gunboat with one heavy cannon.',r:18},
  frigate:{name:'Frigate',tier:2,col:'#9fb4c7',hp:240,sh:110,spd:255,rate:.2,dmg:9,bs:680,shots:2,spread:.08,turrets:2,desc:'Twin-gun frigate with a small missile launcher.',r:19,sp:{k:'msl',n:2,cd:5,dmg:45,splash:50}},
- carrier:{name:'Carrier',tier:2,col:'#8d99a6',hp:650,sh:240,spd:180,turn:1.7,rate:.45,dmg:8,bs:700,shots:1,spread:0,desc:'Aircraft carrier: launches fighter jets that strafe and bomb enemies.',r:30,jets:{n:3,dmg:7,rate:.09,ammo:24,bomb:70,hp:60}},
+ carrier:{name:'Carrier',tier:2,col:'#8d99a6',hp:650,sh:240,spd:180,turn:1.7,rate:.45,dmg:8,bs:700,shots:1,spread:0,desc:'Aircraft carrier: launches fighter jets that strafe and bomb enemies.',r:30,jets:{n:3,dmg:8.75,rate:.09,ammo:24,bomb:87.5,msl:56,hp:60}},
  colossus:{name:'Colossus',tier:5,col:'#ffb36b',hp:1300,sh:450,spd:190,rate:.22,dmg:34,bs:800,shots:6,spread:.7,pierce:1,desc:'Super-battleship, six piercing rails.',turrets:4,r:27}
 };
 function subPoly(l,w){const top=[],N=28;for(let i=0;i<=N;i++){const x=l-2*l*i/N,u=x/l;let h=u>.6?w*Math.sqrt(Math.max(0,1-Math.pow((u-.6)/.4,2))):u<-.45?w*Math.max(.06,1-Math.pow((-.45-u)/.55,1.5)):w;top.push([x,-h])}return top.concat(top.slice().reverse().map(([x,y])=>[x,-y]))}
@@ -275,7 +275,7 @@ const J_HP=j=>SHIPS[P.ship].jets?SHIPS[P.ship].jets.hp*mods.hp:1;
 function splash(x,y,k){parts.push({x,y,vx:0,vy:0,life:.5,col:'#fff',sz:0,ring:1});for(let i=0;i<(k?2:5);i++){const a=R()*TAU,v=20+R()*50;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:.45,col:'#e9f7ff',sz:2.5+R()*2.5})}}
 const kindOf=s=>s.jets?'cv':s.heli?'heli':s.sub?'sub':s.sp&&s.sp.k==='msl'?'msl':'';
 const ABN={dome:'Shield dome blocks all damage',cloak:'Cloak',chain:'Chain lightning',ram:'Ram charge',over:'Overdrive',vortex:'Whirlpool'},ABL={torp:'TORPEDO',msl:'MISSILE',dome:'SHIELD',cloak:'CLOAK',chain:'STORM',ram:'RAM',over:'BOOST',vortex:'VORTEX'},ABC={torp:'#7fd9ff',msl:'#ffb347',dome:'#f5d76e',cloak:'#c7d2e0',chain:'#9db8ff',ram:'#ff8a65',over:'#ff5d73',vortex:'#b388ff'};
-function spText(s){if(s.jets)return`Air wing: ${s.jets.n} fighter jets strafe and bomb enemies, then land to rearm. Jets can be shot down`;if(s.heli)return'Helicopter: strafes enemies with machine guns and rocket pairs. It can be shot down and returns after 12s';const d=s.dc?`Depth charges: ${s.dc.n} dropped automatically when enemies close in, every ${s.dc.cd}s`:'';if(!s.sp)return d;if(s.sp.k!=='torp'&&s.sp.k!=='msl')return`${ABN[s.sp.k]}${s.sp.dur?` for ${s.sp.dur}s`:''}, ${s.sp.cd}s reload`+(d?' · '+d:'');const n=s.sp.n,w=s.sp.k==='torp'?(n>1?'torpedoes':'torpedo'):(n>1?'missiles':'missile');return`${n} ${w}, ${s.sp.cd}s reload`+(s.sub?` · dives for ${s.sub.dur}s`:'')+(d?' · '+d:'')}
+function spText(s){if(s.jets)return`Air wing: ${s.jets.n} fighter jets strafe, fire 2 homing missiles each and drop bombs, then land to rearm. Jets can be shot down`;if(s.heli)return'Helicopter: strafes enemies with machine guns and rocket pairs. It can be shot down and returns after 12s';const d=s.dc?`Depth charges: ${s.dc.n} dropped automatically when enemies close in, every ${s.dc.cd}s`:'';if(!s.sp)return d;if(s.sp.k!=='torp'&&s.sp.k!=='msl')return`${ABN[s.sp.k]}${s.sp.dur?` for ${s.sp.dur}s`:''}, ${s.sp.cd}s reload`+(d?' · '+d:'');const n=s.sp.n,w=s.sp.k==='torp'?(n>1?'torpedoes':'torpedo'):(n>1?'missiles':'missile');return`${n} ${w}, ${s.sp.cd}s reload`+(s.sub?` · dives for ${s.sub.dur}s`:'')+(d?' · '+d:'')}
 function boat(l,w){return[[l,0],[l*.55,w*.85],[l*.1,w],[-l*.85,w*.95],[-l,w*.6],[-l,-w*.6],[-l*.85,-w*.95],[l*.1,-w],[l*.55,-w*.85]]}
 const oct=[...Array(8)].map((_,i)=>[Math.cos(i*TAU/8),Math.sin(i*TAU/8)]);
 const star=[...Array(16)].map((_,i)=>{const r=i%2?.65:1;return[Math.cos(i*TAU/16)*r,Math.sin(i*TAU/16)*r]});
@@ -457,7 +457,7 @@ const need=()=>level;
 let best=0;try{best=+localStorage.getItem('hb_best')||0}catch(e){}
 const showBest=()=>$('best').textContent=best?`Best: level ${best}`:'';showBest();
 
-function applyShip(k){const s=SHIPS[k];P.ship=k;P.dive=0;P.diveT=0;P.spT=0;P.dome=P.cloak=P.over=P.ram=P.dcT=0;P.twin=null;P.mxT=0;P.jets=s.jets?[...Array(s.jets.n+(k==='carrier'&&mods.refits>=5?2:0))].map((_,i)=>({st:'deck',t:.4+i*.7,x:P.x,y:P.y,ang:P.ang,v:0,hp:s.jets.hp*mods.hp,ammo:s.jets.ammo,bombs:1,fireT:0,slot:i,hitT:0})):null;const hm2=(k==='osprey'&&mods.refits>=5)?2:1;P.heli=s.heli?{x:P.x-30,y:P.y,vx:0,vy:0,ang:P.ang,rot:0,orb:0,fireT:0,rkT:1,hp:120*mods.hp*hm2,max:120*mods.hp*hm2,down:0,hitT:0}:null;P.maxhp=s.hp*mods.hp;P.maxsh=s.sh*mods.hp;P.hp=P.maxhp;P.sh=P.maxsh}
+function applyShip(k){const s=SHIPS[k];P.ship=k;P.dive=0;P.diveT=0;P.spT=0;P.dome=P.cloak=P.over=P.ram=P.dcT=0;P.twin=null;P.mxT=0;P.jets=s.jets?[...Array(s.jets.n+(k==='carrier'&&mods.refits>=5?2:0))].map((_,i)=>({st:'deck',t:.4+i*.7,x:P.x,y:P.y,ang:P.ang,v:0,hp:s.jets.hp*mods.hp,ammo:s.jets.ammo,bombs:1,msls:2,mT:0,fireT:0,slot:i,hitT:0})):null;const hm2=(k==='osprey'&&mods.refits>=5)?2:1;P.heli=s.heli?{x:P.x-30,y:P.y,vx:0,vy:0,ang:P.ang,rot:0,orb:0,fireT:0,rkT:1,hp:120*mods.hp*hm2,max:120*mods.hp*hm2,down:0,hitT:0}:null;P.maxhp=s.hp*mods.hp;P.maxsh=s.sh*mods.hp;P.hp=P.maxhp;P.sh=P.maxsh}
 function reset(){
  mods={dmg:1,hp:1,cd:1,refits:0};P={x:0,y:0,vx:0,vy:0,ang:-Math.PI/2,fireT:0,dashT:0,inv:1.5,shT:0};applyShip('dart');
  foes=[];pb=[];eb=[];parts=[];pick=[];cam={x:-W/2,y:-H/2};shake=0;level=1;xp=0;kills=0;time=0;spawnT=1;pending=0;bonus=0;frag=[];dcs=[];bolts=[];vort=null;jbombs=[];HL.clear();bossDone={};boss=null;zones=[];sched=[];$('banner').hidden=true;
@@ -661,16 +661,17 @@ function update(dt){
  if(s.jets&&P.jets){const J=s.jets,ca=Math.cos(P.ang),sa=Math.sin(P.ang),rr=isMax('carrier')?1.5:3;
   const deckPos=j=>{const dx=-s.r*.75+(j.slot%3)*s.r*.38,dy=-s.r*.2+Math.floor(j.slot/3)*s.r*.22;return[P.x+dx*ca-dy*sa,P.y+dx*sa+dy*ca]};
   for(const j of P.jets){j.hitT-=dt;
-   if(j.st==='down'){j.t-=dt;if(j.t<=0){j.st='deck';j.t=2;j.hp=J.hp*mods.hp;j.ammo=J.ammo;j.bombs=1}continue}
+   if(j.st==='down'){j.t-=dt;if(j.t<=0){j.st='deck';j.t=2;j.hp=J.hp*mods.hp;j.ammo=J.ammo;j.bombs=1;j.msls=2}continue}
    if(j.st==='deck'){[j.x,j.y]=deckPos(j);j.ang=P.ang;j.v=0;j.t-=dt;if(j.t<=0&&tgt&&Math.hypot(tgt.x-P.x,tgt.y-P.y)<900){j.st='fly';j.x=P.x+ca*s.r*1.3;j.y=P.y+sa*s.r*1.3;j.v=Math.hypot(P.vx,P.vy)+220;SFX.play('dash',200)}continue}
-   let tg=null,nd=1100;if(j.st==='fly'&&(j.ammo>0||j.bombs>0)){for(const e of foes){if(e.dead||e.under>0||e.cloak>0)continue;const d=Math.hypot(e.x-P.x,e.y-P.y);if(d<nd){nd=d;tg=e}}if(!tg)j.st='ret'}else j.st='ret';
+   let tg=null,nd=1100;if(j.st==='fly'&&(j.ammo>0||j.bombs>0||j.msls>0)){for(const e of foes){if(e.dead||e.under>0||e.cloak>0)continue;const d=Math.hypot(e.x-P.x,e.y-P.y);if(d<nd){nd=d;tg=e}}if(!tg)j.st='ret'}else j.st='ret';
    let tx,ty;if(j.st==='ret'){[tx,ty]=deckPos(j)}else{const d=Math.hypot(tg.x-j.x,tg.y-j.y),lt=d/1100;tx=tg.x+tg.vx*lt;ty=tg.y+tg.vy*lt}
    const want2=Math.atan2(ty-j.y,tx-j.x),q=((want2-j.ang+Math.PI*3)%TAU)-Math.PI;j.ang+=clamp(q,-2.8*dt,2.8*dt);
    const dist=Math.hypot(tx-j.x,ty-j.y);j.v+=((j.st==='ret'&&dist<160?Math.max(160,dist*1.6):520)-j.v)*Math.min(1,dt*2);
    j.x+=Math.cos(j.ang)*j.v*dt;j.y+=Math.sin(j.ang)*j.v*dt;
    if(R()<dt*30)parts.push({x:j.x-Math.cos(j.ang)*10,y:j.y-Math.sin(j.ang)*10,vx:0,vy:0,life:.5,col:'#fff',sz:1.5,w:1});
-   if(j.st==='ret'){if(dist<26){j.st='deck';j.t=rr;j.ammo=J.ammo;j.bombs=1}continue}
-   j.fireT-=dt;
+   if(j.st==='ret'){if(dist<26){j.st='deck';j.t=rr;j.ammo=J.ammo;j.bombs=1;j.msls=2}continue}
+   j.fireT-=dt;j.mT-=dt;
+   if(j.msls>0&&j.mT<=0&&dist<650&&Math.abs(q)<.6){j.msls--;j.mT=1;const a=j.ang;pb.push({kind:'msl',x:j.x,y:j.y,vx:Math.cos(a)*(j.v+80),vy:Math.sin(a)*(j.v+80),dmg:J.msl*mods.dmg,life:3,homing:1,turn:6,seek:900,acc:900,max:820,splash:45,col:'#fff',tgt:tg,air:1});SFX.play('missile',150)}
    if(dist<330&&Math.abs(q)<.3&&j.ammo>0&&j.fireT<=0){j.fireT=J.rate;j.ammo--;const a=j.ang+(R()-.5)*.05;pb.push({x:j.x+Math.cos(a)*10,y:j.y+Math.sin(a)*10,vx:Math.cos(a)*1100+j.vx*0,vy:Math.sin(a)*1100,dmg:J.dmg*mods.dmg,life:.45,col:'#ffe27a',air:1});SFX.play('heligun',80)}
    if(j.bombs>0&&Math.hypot(tg.x-j.x,tg.y-j.y)<tg.f.r+60){j.bombs--;jbombs.push({x:j.x+Math.cos(j.ang)*40,y:j.y+Math.sin(j.ang)*40,t:.45,dmg:J.bomb*mods.dmg})}}}
  for(const bm of jbombs){bm.t-=dt;if(bm.t<=0&&!bm.done){bm.done=1;SFX.play('boom',80);for(const e of foes)if(!e.dead&&!(e.under>0)&&Math.hypot(e.x-bm.x,e.y-bm.y)<e.f.r+65)hitFoe(e,bm.dmg);burst(bm.x,bm.y,'#ffb347',26,220,4);burst(bm.x,bm.y,'#fff',12,150,3);parts.push({x:bm.x,y:bm.y,vx:0,vy:0,life:.5,col:'#fff',sz:0,ring:1});shake=Math.max(shake,4)}}
