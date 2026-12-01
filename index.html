@@ -133,7 +133,7 @@ p{margin:0 auto 18px;max-width:52ch;color:#c4cff0}
 </div></div>
 <div class="ov" id="pick"><div class="panel">
   <h2 id="pickT">Level up</h2>
-  <p>Choose a new ship or upgrade the one you have (up to 5 times). A new ship starts from Mk I: upgrades don't carry over. Any choice fully repairs you.</p>
+  <p>Choose a new ship or upgrade the one you have (up to 10 times; the 10th turns it into a MAX ship). A new ship starts from Mk I: upgrades don't carry over. Any choice fully repairs you.</p>
   <div class="cards" id="cards"></div>
 </div></div>
 <div class="ov" id="dead"><div class="panel">
@@ -169,13 +169,13 @@ const SHIPS={
  leviathan:{name:'Leviathan',tier:4,col:'#5effe0',hp:560,sh:240,spd:235,rate:.14,dmg:14,bs:680,shots:7,spread:.95,desc:'Seven-barrel broadside monster.',turrets:4,poly:[[1.3,0],[.6,.5],[.7,1.1],[-.3,.8],[-1,.9],[-.8,0],[-1,-.9],[-.3,-.8],[.7,-1.1],[.6,-.5]],r:22},
  phantom:{name:'Phantom',tier:4,col:'#c48dff',hp:280,sh:160,spd:370,rate:.075,dmg:13,bs:620,shots:1,spread:.25,homing:1,desc:'Blinding speed, endless rocket stream.',poly:[[1.4,0],[-.3,1],[-.1,.2],[-.8,0],[-.1,-.2],[-.3,-1]],r:18},
  dread:{dc:{n:4,cd:4,dmg:110},name:'Dreadnought',tier:4,col:'#ff7a5e',hp:900,sh:340,spd:185,rate:.3,dmg:42,bs:900,shots:4,spread:.35,pierce:1,regen:10,desc:'Floating fortress, piercing quad rails.',turrets:3,poly:[[1.2,.25],[1.2,-.25],[.4,-.6],[.3,-1],[-.9,-1],[-1.1,-.4],[-1.1,.4],[-.9,1],[.3,1],[.4,.6]],r:25},
- barracuda:{name:'Barracuda',tier:2,col:'#5f97a8',hp:140,sh:50,spd:250,rate:.42,dmg:8,bs:600,shots:1,spread:0,desc:'Attack submarine with twin torpedoes.',r:17,sp:{k:'torp',n:2,cd:3.5,dmg:90,spread:.18,spd:630},sub:{dur:2.5,cd:6}},
+ barracuda:{name:'Barracuda',tier:2,col:'#5f97a8',hp:140,sh:50,spd:250,rate:.42,dmg:8,bs:600,shots:1,spread:0,desc:'Attack submarine with twin torpedoes.',r:17,sp:{k:'torp',n:2,cd:3.5,dmg:90,spread:.18,spd:630},sub:{dur:7.5,cd:6}},
  striker:{name:'Striker',tier:2,col:'#e8e2cf',hp:160,sh:70,spd:280,rate:.3,dmg:9,bs:650,shots:1,spread:0,desc:'Fast patrol boat with a missile pod.',r:17,sp:{k:'msl',n:2,cd:4,dmg:60,splash:60}},
- nautilus:{name:'Nautilus',tier:3,col:'#6f9c70',hp:230,sh:100,spd:255,rate:.36,dmg:10,bs:620,shots:2,spread:.1,desc:'Hunter sub, three-torpedo spread.',r:19,sp:{k:'torp',n:3,cd:3,dmg:120,spread:.3},sub:{dur:3,cd:5.5}},
+ nautilus:{name:'Nautilus',tier:3,col:'#6f9c70',hp:230,sh:100,spd:255,rate:.36,dmg:10,bs:620,shots:2,spread:.1,desc:'Hunter sub, three-torpedo spread.',r:19,sp:{k:'torp',n:3,cd:3,dmg:120,spread:.3},sub:{dur:9,cd:5.5}},
  harpoon:{name:'Harpoon',tier:3,col:'#b9c4cf',hp:260,sh:120,spd:245,rate:.22,dmg:12,bs:650,shots:2,spread:.1,desc:'Missile cruiser, four-missile salvos.',r:19,sp:{k:'msl',n:4,cd:4.5,dmg:70,splash:70}},
- kraken:{name:'Kraken',tier:4,col:'#8f74b8',hp:380,sh:170,spd:265,rate:.3,dmg:13,bs:640,shots:2,spread:.12,desc:'Heavy sub, five-torpedo fan.',r:21,sp:{k:'torp',n:5,cd:2.6,dmg:150,spread:.5},sub:{dur:3.5,cd:5}},
+ kraken:{name:'Kraken',tier:4,col:'#8f74b8',hp:380,sh:170,spd:265,rate:.3,dmg:13,bs:640,shots:2,spread:.12,desc:'Heavy sub, five-torpedo fan.',r:21,sp:{k:'torp',n:5,cd:2.6,dmg:150,spread:.5},sub:{dur:10.5,cd:5}},
  trident:{name:'Trident',tier:4,col:'#d9d4c3',hp:520,sh:220,spd:225,rate:.2,dmg:15,bs:680,shots:3,spread:.2,desc:'Missile battleship, six-missile salvos.',r:23,sp:{k:'msl',n:6,cd:4,dmg:85,splash:80}},
- abyss:{name:'Abyss',tier:5,col:'#3f7fb3',hp:600,sh:260,spd:280,rate:.25,dmg:16,bs:660,shots:3,spread:.2,regen:12,desc:'Deep-diving super sub that repairs itself.',r:22,sp:{k:'torp',n:7,cd:2.2,dmg:200,spread:.7},sub:{dur:4.5,cd:4.5}},
+ abyss:{name:'Abyss',tier:5,col:'#3f7fb3',hp:600,sh:260,spd:280,rate:.25,dmg:16,bs:660,shots:3,spread:.2,regen:12,desc:'Deep-diving super sub that repairs itself.',r:22,sp:{k:'torp',n:7,cd:2.2,dmg:200,spread:.7},sub:{dur:13.5,cd:4.5}},
  arsenal:{name:'Arsenal',tier:5,col:'#f0ead8',hp:800,sh:320,spd:210,rate:.16,dmg:18,bs:700,shots:3,spread:.3,desc:'Arsenal ship, ten-missile barrages.',r:25,sp:{k:'msl',n:10,cd:4.5,dmg:100,splash:90}},
  raider:{name:'Raider',tier:2,col:'#ff6b6b',hp:140,sh:50,spd:310,rate:.14,dmg:8,bs:700,shots:2,spread:.05,desc:'Twin-turret raider built to hit and run.',r:17,turrets:2},
  pelican:{name:'Pelican',tier:2,col:'#ffd166',hp:230,sh:90,spd:230,rate:.45,dmg:12,bs:560,shots:6,spread:.5,desc:'Close-range scattergun barge.',r:19},
@@ -198,7 +198,7 @@ const SHIPS={
  corvette:{name:'Corvette',tier:2,col:'#c2c8ce',hp:220,sh:90,spd:270,rate:.22,dmg:11,bs:680,shots:1,spread:0,desc:'Escort corvette that hunts with depth charges.',r:18,dc:{n:3,cd:4.5,dmg:60}},
  gunboat:{name:'Gunboat',tier:2,col:'#a68a64',hp:260,sh:80,spd:230,rate:.5,dmg:30,bs:640,shots:1,spread:0,desc:'River gunboat with one heavy cannon.',r:18},
  frigate:{name:'Frigate',tier:2,col:'#9fb4c7',hp:240,sh:110,spd:255,rate:.2,dmg:9,bs:680,shots:2,spread:.08,turrets:2,desc:'Twin-gun frigate with a small missile launcher.',r:19,sp:{k:'msl',n:2,cd:5,dmg:45,splash:50}},
- carrier:{name:'Carrier',tier:2,col:'#8d99a6',hp:650,sh:240,spd:180,turn:1.7,rate:.45,dmg:8,bs:700,shots:1,spread:0,desc:'Aircraft carrier: launches fighter jets that strafe and bomb enemies.',r:30,jets:{n:3,dmg:8.75,rate:.09,ammo:24,bomb:87.5,msl:56,hp:60}},
+ carrier:{name:'Carrier',tier:2,col:'#8d99a6',hp:650,sh:240,spd:180,turn:1.7,rate:.45,dmg:8,bs:700,shots:1,spread:0,desc:'Aircraft carrier: launches fighter jets that strafe and bomb enemies.',r:30,jets:{n:3,dmg:8.75,rate:.09,ammo:24,bomb:87.5,msl:56,dc:60,hp:60}},
  colossus:{name:'Colossus',tier:5,col:'#ffb36b',hp:1300,sh:450,spd:190,rate:.22,dmg:34,bs:800,shots:6,spread:.7,pierce:1,desc:'Super-battleship, six piercing rails.',turrets:4,r:27}
 };
 function subPoly(l,w){const top=[],N=28;for(let i=0;i<=N;i++){const x=l-2*l*i/N,u=x/l;let h=u>.6?w*Math.sqrt(Math.max(0,1-Math.pow((u-.6)/.4,2))):u<-.45?w*Math.max(.06,1-Math.pow((-.45-u)/.55,1.5)):w;top.push([x,-h])}return top.concat(top.slice().reverse().map(([x,y])=>[x,-y]))}
@@ -243,22 +243,22 @@ const MAXS={
  corvette:['Castle','Depth Bomber','Drops depth charges twice as often.'],
  gunboat:['Insect','High Explosive','Cannon shells blast everything nearby.'],
  frigate:['Oliver Hazard Perry','Harpoon Volley','Fires 2 extra missiles in every salvo.'],
- carrier:['Nimitz','Air Wing','Launches 5 jets and rearms them twice as fast.'],
+ carrier:['Nimitz','Air Wing','2 extra jets that rearm twice as fast.'],
  osprey:['Wasp','Gunship Wing','Helicopter has double health, fires twice as fast, rockets every 1.5s.'],
  colossus:['Vanguard','Juggernaut','Crushes ships it touches and takes 70% less ramming damage.']
 };
-const isMax=k=>!!P&&P.ship===k&&mods.refits>=5;
-const shipLabel=()=>mods.refits>=5?MAXS[P.ship][0]+' MAX':SHIPS[P.ship].name+(mods.refits?' Mk '+roman(mods.refits+1):'');
+const isMax=k=>!!P&&P.ship===k&&mods.refits>=10;
+const shipLabel=()=>mods.refits>=10?MAXS[P.ship][0]+' MAX':SHIPS[P.ship].name+(mods.refits?' Mk '+roman(mods.refits+1):'');
 let xpb=[];
 function pickFocus(man,tgt){const list=foes.filter(e=>!e.dead&&Math.hypot(e.x-P.x,e.y-P.y)<950).sort((a,b)=>Math.hypot(a.x-P.x,a.y-P.y)-Math.hypot(b.x-P.x,b.y-P.y));let focus=tgt||list[0]||null;if(man!==null){let bs=.6;for(const e of list){if(e.under>0||e.cloak>0)continue;const q=Math.abs(((Math.atan2(e.y-P.y,e.x-P.x)-man+Math.PI*3)%TAU)-Math.PI);if(q<bs){bs=q;focus=e}}}return focus}
-function salvo(s,sp,want,focus,nn){const kr=isMax('kraken')&&sp.k==='torp',n=nn||sp.n*(kr?2:1)+(isMax('frigate')&&sp.k==='msl'?2:0),spr=sp.spread*(kr?1.6:1);
+function salvo(s,sp,want,focus,nn){const kr=isMax('kraken')&&sp.k==='torp',n=nn||sp.n*(kr?2:1)+(isMax('frigate')&&sp.k==='msl'?2:0)+(sp.k==='msl'?mods.refits:0)+(sp.k==='torp'&&s.sub?Math.floor(mods.refits/2):0),spr=sp.spread*(kr?1.6:1);
  for(let i=0;i<n;i++){
   if(sp.k==='torp'){const v=sp.spd||420,a=P.ang+(n>1?(i/(n-1)-.5)*Math.min(spr,.5):0),bx=P.x+Math.cos(P.ang)*s.r*1.8,by=P.y+Math.sin(P.ang)*s.r*1.8,off=(n>1?(i/(n-1)-.5):0)*s.r*.3;pb.push({kind:'torp',x:bx-Math.sin(P.ang)*off,y:by+Math.cos(P.ang)*off,vx:Math.cos(a)*v,vy:Math.sin(a)*v,dmg:sp.dmg*mods.dmg,life:3.2*340/v+.4,homing:1,turn:43.3,seek:700,col:'#cfe9f2',tgt:focus,splash:isMax('nautilus')?90:0})}
   else{const bk=isMax('harpoon'),a=want+(i-(n-1)/2)*.07;pb.push({kind:'msl',x:P.x,y:P.y,vx:Math.cos(a)*260,vy:Math.sin(a)*260,dmg:sp.dmg*mods.dmg*(bk?1.8:1),life:3.6,homing:1,turn:5.5,seek:950,acc:950,max:760,splash:sp.splash*(bk?1.4:1),col:'#fff',tgt:focus,cluster:isMax('trident')})}}
  SFX.play(sp.k==='torp'?'torp':'missile');if(sp.k==='torp')burst(P.x+Math.cos(P.ang)*s.r*1.8,P.y+Math.sin(P.ang)*s.r*1.8,'#fff',12,80,2);else burst(P.x,P.y,'#d8d8d8',14,90,3)}
-function chainZap(n,dmg){let from={x:P.x,y:P.y};const hit=new Set();for(let j=0;j<n;j++){let nb=null,nd=520;for(const e of foes){if(e.dead||e.under>0||hit.has(e))continue;const d=Math.hypot(e.x-from.x,e.y-from.y);if(d<nd){nd=d;nb=e}}if(!nb)break;hit.add(nb);bolts.push({x1:from.x,y1:from.y,x2:nb.x,y2:nb.y,life:.3});hitFoe(nb,dmg);burst(nb.x,nb.y,'#cfe0ff',10,140,2);from=nb}return hit.size}
+function chainZap(n,dmg,stun){let from={x:P.x,y:P.y};const hit=new Set();for(let j=0;j<n;j++){let nb=null,nd=520;for(const e of foes){if(e.dead||e.under>0||hit.has(e))continue;const d=Math.hypot(e.x-from.x,e.y-from.y);if(d<nd){nd=d;nb=e}}if(!nb)break;hit.add(nb);bolts.push({x1:from.x,y1:from.y,x2:nb.x,y2:nb.y,life:.3});hitFoe(nb,dmg);if(stun&&!nb.dead)nb.stunT=Math.max(nb.stunT||0,stun*(nb.type==='boss'?.5:1));burst(nb.x,nb.y,'#cfe0ff',10,140,2);from=nb}return hit.size}
 function near2(x,y,ex,r){let nb=null,nd=r;for(const o of foes){if(o===ex||o.dead||o.under>0)continue;const d=Math.hypot(o.x-x,o.y-y);if(d<nd){nd=d;nb=o}}return nb}
-function onGunHit(b,e){if(mods.refits<5)return;const k=P.ship;
+function onGunHit(b,e){if(mods.refits<10)return;const k=P.ship;
  if(k==='viper'&&!b.bounced){const nb=near2(b.x,b.y,e,320);if(nb){const a=Math.atan2(nb.y-b.y,nb.x-b.x),v=Math.hypot(b.vx,b.vy);xpb.push({x:b.x,y:b.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,dmg:b.dmg*.7,life:.6,col:b.col,bounced:1})}}
  else if(k==='hornet'){const a0=Math.atan2(b.vy,b.vx);for(const o of[-.5,0,.5])xpb.push({x:b.x,y:b.y,vx:Math.cos(a0+o)*380,vy:Math.sin(a0+o)*380,dmg:b.dmg*.4,life:.25,col:'#ffb347',frag:1})}
  else if(k==='gunboat'){for(const o of foes)if(o!==e&&!o.dead&&Math.hypot(o.x-b.x,o.y-b.y)<o.f.r+70)hitFoe(o,b.dmg*.5);burst(b.x,b.y,'#ffb347',12,160,3)}
@@ -275,7 +275,7 @@ const J_HP=j=>SHIPS[P.ship].jets?SHIPS[P.ship].jets.hp*mods.hp:1;
 function splash(x,y,k){parts.push({x,y,vx:0,vy:0,life:.5,col:'#fff',sz:0,ring:1});for(let i=0;i<(k?2:5);i++){const a=R()*TAU,v=20+R()*50;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:.45,col:'#e9f7ff',sz:2.5+R()*2.5})}}
 const kindOf=s=>s.jets?'cv':s.heli?'heli':s.sub?'sub':s.sp&&s.sp.k==='msl'?'msl':'';
 const ABN={dome:'Shield dome blocks all damage',cloak:'Cloak',chain:'Chain lightning',ram:'Ram charge',over:'Overdrive',vortex:'Whirlpool'},ABL={torp:'TORPEDO',msl:'MISSILE',dome:'SHIELD',cloak:'CLOAK',chain:'STORM',ram:'RAM',over:'BOOST',vortex:'VORTEX'},ABC={torp:'#7fd9ff',msl:'#ffb347',dome:'#f5d76e',cloak:'#c7d2e0',chain:'#9db8ff',ram:'#ff8a65',over:'#ff5d73',vortex:'#b388ff'};
-function spText(s){if(s.jets)return`Air wing: ${s.jets.n} fighter jets strafe, fire 2 homing missiles each and drop bombs, then land to rearm. Jets can be shot down`;if(s.heli)return'Helicopter: strafes enemies with machine guns and rocket pairs. It can be shot down and returns after 12s';const d=s.dc?`Depth charges: ${s.dc.n} dropped automatically when enemies close in, every ${s.dc.cd}s`:'';if(!s.sp)return d;if(s.sp.k!=='torp'&&s.sp.k!=='msl')return`${ABN[s.sp.k]}${s.sp.dur?` for ${s.sp.dur}s`:''}, ${s.sp.cd}s reload`+(d?' · '+d:'');const n=s.sp.n,w=s.sp.k==='torp'?(n>1?'torpedoes':'torpedo'):(n>1?'missiles':'missile');return`${n} ${w}, ${s.sp.cd}s reload`+(s.sub?` · dives for ${s.sub.dur}s`:'')+(d?' · '+d:'')}
+function spText(s){if(s.jets)return`Air wing: ${s.jets.n} fighter jets (+1 per upgrade) hunt the closest ship: they strafe, fire 2 homing missiles, drop a bomb and depth charges, then land to rearm. Jets can be shot down`;if(s.heli)return'Helicopter: strafes enemies with machine guns and rocket pairs. It can be shot down and returns after 12s';const d=s.dc?`Depth charges: ${s.dc.n} dropped automatically when enemies close in, every ${s.dc.cd}s`:'';if(!s.sp)return d;if(s.sp.k!=='torp'&&s.sp.k!=='msl')return`${ABN[s.sp.k]}${s.sp.k==='chain'?' that stuns ships for 3s (+1s per upgrade)':''}${s.sp.dur?` for ${s.sp.dur}s`:''}, ${s.sp.cd}s reload`+(d?' · '+d:'');const n=s.sp.n,w=s.sp.k==='torp'?(n>1?'torpedoes':'torpedo'):(n>1?'missiles':'missile');return`${n} ${w}, ${s.sp.cd}s reload`+(s.sub?` · dives for ${s.sub.dur}s`:'')+(d?' · '+d:'')}
 function boat(l,w){return[[l,0],[l*.55,w*.85],[l*.1,w],[-l*.85,w*.95],[-l,w*.6],[-l,-w*.6],[-l*.85,-w*.95],[l*.1,-w],[l*.55,-w*.85]]}
 const oct=[...Array(8)].map((_,i)=>[Math.cos(i*TAU/8),Math.sin(i*TAU/8)]);
 const star=[...Array(16)].map((_,i)=>{const r=i%2?.65:1;return[Math.cos(i*TAU/16)*r,Math.sin(i*TAU/16)*r]});
@@ -457,7 +457,7 @@ const need=()=>level;
 let best=0;try{best=+localStorage.getItem('hb_best')||0}catch(e){}
 const showBest=()=>$('best').textContent=best?`Best: level ${best}`:'';showBest();
 
-function applyShip(k){const s=SHIPS[k];P.ship=k;P.dive=0;P.diveT=0;P.spT=0;P.dome=P.cloak=P.over=P.ram=P.dcT=0;P.twin=null;P.mxT=0;P.jets=s.jets?[...Array(s.jets.n+(k==='carrier'&&mods.refits>=5?2:0))].map((_,i)=>({st:'deck',t:.4+i*.7,x:P.x,y:P.y,ang:P.ang,v:0,hp:s.jets.hp*mods.hp,ammo:s.jets.ammo,bombs:1,msls:2,mT:0,fireT:0,slot:i,hitT:0})):null;const hm2=(k==='osprey'&&mods.refits>=5)?2:1;P.heli=s.heli?{x:P.x-30,y:P.y,vx:0,vy:0,ang:P.ang,rot:0,orb:0,fireT:0,rkT:1,hp:120*mods.hp*hm2,max:120*mods.hp*hm2,down:0,hitT:0}:null;P.maxhp=s.hp*mods.hp;P.maxsh=s.sh*mods.hp;P.hp=P.maxhp;P.sh=P.maxsh}
+function applyShip(k){const s=SHIPS[k];P.ship=k;P.dive=0;P.diveT=0;P.spT=0;P.dome=P.cloak=P.over=P.ram=P.dcT=0;P.twin=null;P.mxT=0;P.jets=s.jets?[...Array(s.jets.n+mods.refits+(k==='carrier'&&mods.refits>=10?2:0))].map((_,i)=>({st:'deck',t:.4+i*.7,x:P.x,y:P.y,ang:P.ang,v:0,hp:s.jets.hp*mods.hp,ammo:s.jets.ammo,bombs:1,msls:2,dc:1,mT:0,fireT:0,slot:i,hitT:0})):null;const hm2=(k==='osprey'&&mods.refits>=10)?2:1;P.heli=s.heli?{x:P.x-30,y:P.y,vx:0,vy:0,ang:P.ang,rot:0,orb:0,fireT:0,rkT:1,hp:120*mods.hp*hm2,max:120*mods.hp*hm2,down:0,hitT:0}:null;P.maxhp=s.hp*mods.hp;P.maxsh=s.sh*mods.hp;P.hp=P.maxhp;P.sh=P.maxsh}
 function reset(){
  mods={dmg:1,hp:1,cd:1,refits:0};P={x:0,y:0,vx:0,vy:0,ang:-Math.PI/2,fireT:0,dashT:0,inv:1.5,shT:0};applyShip('dart');
  foes=[];pb=[];eb=[];parts=[];pick=[];cam={x:-W/2,y:-H/2};shake=0;level=1;xp=0;kills=0;time=0;spawnT=1;pending=0;bonus=0;frag=[];dcs=[];bolts=[];vort=null;jbombs=[];HL.clear();bossDone={};boss=null;zones=[];sched=[];$('banner').hidden=true;
@@ -483,7 +483,7 @@ function hitFoe(e,d){
  if(e.hp<=0&&!e.dead){
   SFX.play(e.type==='boss'?'bigboom':'boom',60);
   e.dead=1;kills++;if(!e.minion)xp++;
-  if(mods.refits>=5){const k=P.ship;if(k==='warden')P.hp=Math.min(P.maxhp,P.hp+P.maxhp*.04);if(k==='specter'&&P.cloak>0)P.cloak+=1;if(k==='fury'&&P.over>0)P.over+=1}shake=Math.max(shake,e.type==='boss'?22:e.f.r/2);
+  if(mods.refits>=10){const k=P.ship;if(k==='warden')P.hp=Math.min(P.maxhp,P.hp+P.maxhp*.04);if(k==='specter'&&P.cloak>0)P.cloak+=1;if(k==='fury'&&P.over>0)P.over+=1}shake=Math.max(shake,e.type==='boss'?22:e.f.r/2);
   burst(e.x,e.y,'#ffb347',e.type==='boss'?110:26+e.f.r,e.type==='boss'?420:240,4);burst(e.x,e.y,'#ff5a1f',20,180,3);burst(e.x,e.y,'#2b2b30',e.type==='boss'?50:16,90,6);burst(e.x,e.y,'#fff',14,200,2);
   if(R()<(e.type==='boss'?1:isMax('raider')?.6:.18))pick.push({x:e.x,y:e.y,t:0});
   if(e===boss){boss=null;for(const o of foes)if((o.drone||o.decoy)&&!o.dead){o.dead=1;burst(o.x,o.y,'#ffb347',20,180,3)}
@@ -517,9 +517,9 @@ function openPick(){
   return `<button class="card" data-k="${k}"><canvas data-k="${k}"></canvas><h3 data-n="${pool.indexOf(k)+1}">${s.name}<small>Tier ${s.tier}</small></h3><p>${s.desc}</p>${s.sp||s.dc||s.heli||s.jets?`<p class="sp">${spText(s)}</p>`:''}<div class="st" style="--c:${s.col}">
   <span>Hull</span><b style="--v:${clamp((s.hp+s.sh)/1240*100,8,100)}%"></b><span>Speed</span><b style="--v:${s.spd/380*100}%"></b><span>Firepower</span><b style="--v:${clamp(dps/maxDps*100,8,100)}%"></b></div></button>`};
  const cur=SHIPS[P.ship];
- const MAXUP=5,up=mods.refits,warn=up?`<p class="sp">Starts at Mk I: your ${cur.name}'s ${up} upgrade${up>1?'s':''} won't carry over.</p>`:'';
+ const MAXUP=10,up=mods.refits,warn=up?`<p class="sp">Starts at Mk I: your ${cur.name}'s ${up} upgrade${up>1?'s':''} won't carry over.</p>`:'';
  $('cards').innerHTML=pool.map(card).join('').replace(/<\/div><\/button>/g,'</div>'+warn+'</button>')+(up<MAXUP
-  ?`<button class="card" data-k="refit"><canvas data-k="${P.ship}"></canvas><h3 data-n="${pool.length+1}">${up===4?`Become ${MAXS[P.ship][0]}`:`Upgrade to Mk ${roman(up+2)}`}<small>${up===4?'MAX ship':'Keep '+cur.name}</small></h3>${up===4?`<p>Final upgrade: your ${cur.name} becomes a ${MAXS[P.ship][0]}-class MAX ship.</p><p class="sp">${MAXS[P.ship][1]}: ${MAXS[P.ship][2]}</p>`:`<p>+15% damage, +10% hull and 2% faster torpedo and missile reloads for this ship. Upgrade ${up+1} of ${MAXUP}.</p>`}<div class="st" style="--c:var(--xp)"><span>Upgrades</span><b style="--v:${(up+1)/MAXUP*100}%"></b></div></button>`
+  ?`<button class="card" data-k="refit"><canvas data-k="${P.ship}"></canvas><h3 data-n="${pool.length+1}">${up===MAXUP-1?`Become ${MAXS[P.ship][0]}`:`Upgrade to Mk ${roman(up+2)}`}<small>${up===MAXUP-1?'MAX ship':'Keep '+cur.name}</small></h3>${up===MAXUP-1?`<p>Final upgrade: your ${cur.name} becomes a ${MAXS[P.ship][0]}-class MAX ship.</p><p class="sp">${MAXS[P.ship][1]}: ${MAXS[P.ship][2]}</p>`:`<p>+15% damage, +10% hull and 2% faster torpedo and missile reloads for this ship. Upgrade ${up+1} of ${MAXUP}.</p>${cur.sp&&cur.sp.k==='msl'?'<p class="sp">+1 missile per salvo</p>':''}${cur.sub&&(up+1)%2===0?'<p class="sp">+1 torpedo per salvo</p>':''}${cur.jets?'<p class="sp">+1 fighter jet</p>':''}${cur.sp&&cur.sp.k==='chain'?'<p class="sp">+1s lightning stun</p>':''}`}<div class="st" style="--c:var(--xp)"><span>Upgrades</span><b style="--v:${(up+1)/MAXUP*100}%"></b></div></button>`
   :`<button class="card" data-k="keep"><canvas data-k="${P.ship}"></canvas><h3 data-n="${pool.length+1}">Keep ${MAXS[P.ship][0]}<small>MAX ship</small></h3><p>${MAXS[P.ship][1]}: ${MAXS[P.ship][2]} Keep it and take a full repair.</p><div class="st" style="--c:var(--xp)"><span>Upgrades</span><b style="--v:100%"></b></div></button>`);
  $('pickT').textContent=bonus>0?`Boss reward · ${bonus} bonus pick${bonus>1?'s':''}`:`Level ${level} of 1000`;
  $('pick').classList.add('on');
@@ -527,7 +527,7 @@ function openPick(){
 }
 $('cards').addEventListener('click',ev=>{
  const b=ev.target.closest('.card');if(!b||state!=='pick')return;SFX.play('select');const k=b.dataset.k;
- if(k==='refit'&&mods.refits<5){mods.dmg*=1.15;mods.hp*=1.1;mods.cd*=.98;mods.refits++;applyShip(P.ship);if(mods.refits===5){SFX.play('victory');banner('MAX SHIP',MAXS[P.ship][0]+' class',MAXS[P.ship][1]+': '+MAXS[P.ship][2],4)}}else if(k==='keep'||k==='refit')applyShip(P.ship);else{mods={dmg:1,hp:1,cd:1,refits:0};applyShip(k)}
+ if(k==='refit'&&mods.refits<10){mods.dmg*=1.15;mods.hp*=1.1;mods.cd*=.98;mods.refits++;applyShip(P.ship);if(mods.refits===10){SFX.play('victory');banner('MAX SHIP',MAXS[P.ship][0]+' class',MAXS[P.ship][1]+': '+MAXS[P.ship][2],4)}}else if(k==='keep'||k==='refit')applyShip(P.ship);else{mods={dmg:1,hp:1,cd:1,refits:0};applyShip(k)}
  pending--;if(bonus>0)bonus--;P.inv=1.5;eb.length=0;$('pick').classList.remove('on');state='play';
 });
 
@@ -623,27 +623,27 @@ function update(dt){
  const domeWas=P.dome>0;for(const k of['dome','cloak','over','ram','domeHit'])if(P[k]>0)P[k]-=dt;
  if(domeWas&&P.dome<=0&&isMax('aegis')){SFX.play('shock');parts.push({x:P.x,y:P.y,vx:0,vy:0,life:.5,col:'#fff',sz:0,ring:1});burst(P.x,P.y,'#f5d76e',40,320,4);for(const e of foes)if(!e.dead&&!(e.under>0)&&Math.hypot(e.x-P.x,e.y-P.y)<e.f.r+220)hitFoe(e,150*mods.dmg)}
  if(P.twin){P.twin.t-=dt;if(P.twin.t<=0){salvo(s,s.sp,P.twin.want,P.twin.focus&&!P.twin.focus.dead?P.twin.focus:null);P.twin=null}}
- if(mods.refits>=5){P.mxT-=dt;const k=P.ship;if(P.mxT<=0){
+ if(mods.refits>=10){P.mxT-=dt;const k=P.ship;if(P.mxT<=0){
   if(k==='tempest'&&tgt){P.mxT=3;for(let i=0;i<16;i++){const a=i/16*TAU;pb.push({x:P.x,y:P.y,vx:Math.cos(a)*s.bs,vy:Math.sin(a)*s.bs,dmg:s.dmg*mods.dmg,life:.9,col:s.col})}SFX.play('cannon');P.recoil=1}
   else if(k==='leviathan'&&tgt){P.mxT=3;for(const sd of[-1,1])for(let i=0;i<8;i++){const a=P.ang+sd*Math.PI/2+(i/7-.5)*.5;pb.push({x:P.x,y:P.y,vx:Math.cos(a)*s.bs,vy:Math.sin(a)*s.bs,dmg:s.dmg*mods.dmg,life:1.2,col:s.col})}SFX.play('cannon');P.recoil=1;burst(P.x,P.y,'#d8d8d8',16,80,5)}
   else if(k==='arsenal'&&tgt){P.mxT=5;salvo(s,s.sp,Math.atan2(tgt.y-P.y,tgt.x-P.x),tgt,4)}
   else if(k==='emperor'){P.mxT=12;P.dome=2.5;SFX.play('dome')}
-  else if(k==='storm'&&tgt){P.mxT=5;SFX.play('zap');chainZap(4,s.sp.dmg*mods.dmg*.7)}}}
+  else if(k==='storm'&&tgt){P.mxT=5;SFX.play('zap');chainZap(4,s.sp.dmg*mods.dmg*.7,3+mods.refits)}}}
  if(specReq&&s.sp&&P.spT<=0&&s.sp.k!=='torp'&&s.sp.k!=='msl'){const sp=s.sp;P.spT=sp.cd;
   if(sp.k==='dome'||sp.k==='cloak'||sp.k==='over'){P[sp.k]=sp.dur*((sp.k==='cloak'&&isMax('specter'))||(sp.k==='over'&&isMax('fury'))?2:1);SFX.play(sp.k);burst(P.x,P.y,ABC[sp.k],20,150,3)}
   else if(sp.k==='ram'){SFX.play('ram');P.ram=.9;P.ramHit=new Set();P.inv=Math.max(P.inv,.9);burst(P.x,P.y,'#fff',16,140,3)}
-  else if(sp.k==='chain'){SFX.play('zap');if(!chainZap(sp.n,sp.dmg*mods.dmg))P.spT=.5}
+  else if(sp.k==='chain'){SFX.play('zap');if(!chainZap(sp.n,sp.dmg*mods.dmg,3+mods.refits))P.spT=.5}
   else if(sp.k==='vortex'){const t=tgt||{x:P.x+Math.cos(P.ang)*260,y:P.y+Math.sin(P.ang)*260};vort={x:t.x,y:t.y,t:sp.dur*(isMax('vortex')?2:1),dmg:sp.dmg*mods.dmg,rad:isMax('vortex')?450:300};SFX.play('vortex')}}
  else if(specReq&&s.sp&&P.spT<=0){P.spT=s.sp.cd*mods.cd*(isMax('striker')||isMax('ptboat')?.5:1);const focus=pickFocus(man,tgt);salvo(s,s.sp,want,focus);if(isMax('barracuda'))P.twin={t:.4,want,focus}}
  specReq=false;
  if(s.multi&&man!==null&&P.fireT<=0&&!(P.dive>0)){P.fireT=s.rate*(P.over>0?.33:1)*(isMax('sovereign')?.6:1);SFX.play('cannon',150);P.recoil=1;let list=foes.filter(e=>!(e.under>0||e.cloak>0)&&Math.hypot(e.x-P.x,e.y-P.y)<900).sort((a,b)=>Math.hypot(a.x-P.x,a.y-P.y)-Math.hypot(b.x-P.x,b.y-P.y));if(!list.length&&tgt)list.push(tgt);const pr0=s.r*1.3,ca=Math.cos(P.ang),sa=Math.sin(P.ang);
-  for(let i=0;i<s.turrets;i++){const t=list[0],[tx,ty]=turPos(i,s.turrets,pr0),x=P.x+tx*ca-ty*sa,y=P.y+tx*sa+ty*ca,a=(man!==null||!t?want:Math.atan2(t.y-y,t.x-x))+(R()-.5)*.05;
-   pb.push({x,y,vx:Math.cos(a)*s.bs*1.5,vy:Math.sin(a)*s.bs*1.5,dmg:s.dmg*mods.dmg*(P.cloak>0?2:1),life:1.4,col:s.col,tgt:t,homing:1,turn:.9,seek:700})}
+  for(let i=0;i<s.turrets;i++){const t=list[0],[tx,ty]=turPos(i,s.turrets,pr0),x=P.x+tx*ca-ty*sa,y=P.y+tx*sa+ty*ca,a=Math.atan2(P.y+Math.sin(want)*420-y,P.x+Math.cos(want)*420-x)+(R()-.5)*.02;
+   pb.push({x,y,vx:Math.cos(a)*s.bs*1.5,vy:Math.sin(a)*s.bs*1.5,dmg:s.dmg*mods.dmg*(P.cloak>0?2:1),life:1.4,col:s.col,tgt:pickFocus(man,tgt),trace:1,turn:.6,seek:700})}
   burst(P.x,P.y,'#d8d8d8',10,60,4);for(let i=0;i<3;i++)parts.push({x:P.x+Math.cos(want)*s.r*(.6+i*.3),y:P.y+Math.sin(want)*s.r*(.6+i*.3),vx:P.vx,vy:P.vy,life:.09,col:'#ffd27a',sz:14})}
  else if(man!==null&&P.fireT<=0&&!(P.dive>0)){P.fireT=s.rate*(P.over>0?.33:1);SFX.play(s.pierce?'rail':s.dmg>=40?'cannon':'gun',s.pierce||s.dmg>=40?120:70);
-  const nsh=s.shots+(isMax('hydra')?2:0),spr=s.spread*(isMax('hydra')?1.3:1);P.recoil=1;parts.push({x:P.x+Math.cos(want)*s.r*1.25,y:P.y+Math.sin(want)*s.r*1.25,vx:P.vx,vy:P.vy,life:.08,col:'#ffd27a',sz:s.dmg>=40?18:12});if(R()<.5)parts.push({x:P.x+Math.cos(want)*s.r*1.3,y:P.y+Math.sin(want)*s.r*1.3,vx:P.vx*.5+12,vy:P.vy*.5-6,life:.9,col:'#c9cdd1',sz:5,a:.4,smoke:1});
-  for(let i=0;i<nsh;i++){const a=want+(nsh>1?(i/(nsh-1)-.5)*spr:0)+(R()-.5)*.03;
-   pb.push({x:P.x+Math.cos(a)*s.r,y:P.y+Math.sin(a)*s.r,vx:Math.cos(a)*s.bs,vy:Math.sin(a)*s.bs,dmg:s.dmg*mods.dmg*(P.cloak>0?2:1),life:1.3,homing:s.homing,pierce:s.pierce,hit:s.pierce?new Set():null,col:s.col,tgt,split:isMax('pelican'),age:0,trace:isMax('seahawk'),turn:isMax('seahawk')?3:undefined})}}
+  const gf=pickFocus(man,tgt),nsh=s.shots+(isMax('hydra')?2:0),spr=s.spread*.4*(isMax('hydra')?1.3:1);P.recoil=1;parts.push({x:P.x+Math.cos(want)*s.r*1.25,y:P.y+Math.sin(want)*s.r*1.25,vx:P.vx,vy:P.vy,life:.08,col:'#ffd27a',sz:s.dmg>=40?18:12});if(R()<.5)parts.push({x:P.x+Math.cos(want)*s.r*1.3,y:P.y+Math.sin(want)*s.r*1.3,vx:P.vx*.5+12,vy:P.vy*.5-6,life:.9,col:'#c9cdd1',sz:5,a:.4,smoke:1});
+  for(let i=0;i<nsh;i++){const a=want+(nsh>1?(i/(nsh-1)-.5)*spr:0)+(R()-.5)*.015;
+   pb.push({x:P.x+Math.cos(a)*s.r,y:P.y+Math.sin(a)*s.r,vx:Math.cos(a)*s.bs,vy:Math.sin(a)*s.bs,dmg:s.dmg*mods.dmg*(P.cloak>0?2:1),life:1.3,homing:s.homing,pierce:s.pierce,hit:s.pierce?new Set():null,col:s.col,tgt:gf,split:isMax('pelican'),age:0,trace:1,turn:isMax('seahawk')?3:.6})}}
  // regen
  P.shT-=dt;if(P.shT<=0)P.sh=Math.min(P.maxsh,P.sh+P.maxsh*.22*dt);
  if(s.regen)P.hp=Math.min(P.maxhp,P.hp+s.regen*mods.hp*dt);
@@ -659,21 +659,22 @@ function update(dt){
   if(c.t>=c.fl+c.sink&&!c.done){c.done=1;SFX.play('depth',90);for(const e of foes)if(!e.dead&&Math.hypot(e.x-c.tx,e.y-c.ty)<e.f.r+115)hitFoe(e,c.dmg);burst(c.tx,c.ty,'#fff',26,220,4);burst(c.tx,c.ty,'#9fe8ff',12,120,3);parts.push({x:c.tx,y:c.ty,vx:0,vy:0,life:.5,col:'#fff',sz:0,ring:1});shake=Math.max(shake,3)}}
  dcs=dcs.filter(c=>!c.done);
  if(s.jets&&P.jets){const J=s.jets,ca=Math.cos(P.ang),sa=Math.sin(P.ang),rr=isMax('carrier')?1.5:3;
-  const deckPos=j=>{const dx=-s.r*.75+(j.slot%3)*s.r*.38,dy=-s.r*.2+Math.floor(j.slot/3)*s.r*.22;return[P.x+dx*ca-dy*sa,P.y+dx*sa+dy*ca]};
+  const deckPos=j=>{const dx=-s.r*.88+(j.slot%5)*s.r*.25,dy=-s.r*.26+Math.floor(j.slot/5)*s.r*.15;return[P.x+dx*ca-dy*sa,P.y+dx*sa+dy*ca]};
   for(const j of P.jets){j.hitT-=dt;
-   if(j.st==='down'){j.t-=dt;if(j.t<=0){j.st='deck';j.t=2;j.hp=J.hp*mods.hp;j.ammo=J.ammo;j.bombs=1;j.msls=2}continue}
+   if(j.st==='down'){j.t-=dt;if(j.t<=0){j.st='deck';j.t=2;j.hp=J.hp*mods.hp;j.ammo=J.ammo;j.bombs=1;j.msls=2;j.dc=1}continue}
    if(j.st==='deck'){[j.x,j.y]=deckPos(j);j.ang=P.ang;j.v=0;j.t-=dt;if(j.t<=0&&tgt&&Math.hypot(tgt.x-P.x,tgt.y-P.y)<900){j.st='fly';j.x=P.x+ca*s.r*1.3;j.y=P.y+sa*s.r*1.3;j.v=Math.hypot(P.vx,P.vy)+220;SFX.play('dash',200)}continue}
-   let tg=null,nd=1100;if(j.st==='fly'&&(j.ammo>0||j.bombs>0||j.msls>0)){for(const e of foes){if(e.dead||e.under>0||e.cloak>0)continue;const d=Math.hypot(e.x-P.x,e.y-P.y);if(d<nd){nd=d;tg=e}}if(!tg)j.st='ret'}else j.st='ret';
+   let tg=null,nd=1e9;if(j.st==='fly'&&(j.ammo>0||j.bombs>0||j.msls>0||j.dc>0)){for(const e of foes){if(e.dead||e.cloak>0||(e.under>0&&!(j.dc>0))||Math.hypot(e.x-P.x,e.y-P.y)>1100)continue;const d=Math.hypot(e.x-j.x,e.y-j.y);if(d<nd){nd=d;tg=e}}if(!tg)j.st='ret'}else j.st='ret';
    let tx,ty;if(j.st==='ret'){[tx,ty]=deckPos(j)}else{const d=Math.hypot(tg.x-j.x,tg.y-j.y),lt=d/1100;tx=tg.x+tg.vx*lt;ty=tg.y+tg.vy*lt}
    const want2=Math.atan2(ty-j.y,tx-j.x),q=((want2-j.ang+Math.PI*3)%TAU)-Math.PI;j.ang+=clamp(q,-2.8*dt,2.8*dt);
    const dist=Math.hypot(tx-j.x,ty-j.y);j.v+=((j.st==='ret'&&dist<160?Math.max(160,dist*1.6):520)-j.v)*Math.min(1,dt*2);
    j.x+=Math.cos(j.ang)*j.v*dt;j.y+=Math.sin(j.ang)*j.v*dt;
    if(R()<dt*30)parts.push({x:j.x-Math.cos(j.ang)*10,y:j.y-Math.sin(j.ang)*10,vx:0,vy:0,life:.5,col:'#fff',sz:1.5,w:1});
-   if(j.st==='ret'){if(dist<26){j.st='deck';j.t=rr;j.ammo=J.ammo;j.bombs=1;j.msls=2}continue}
+   if(j.st==='ret'){if(dist<26){j.st='deck';j.t=rr;j.ammo=J.ammo;j.bombs=1;j.msls=2;j.dc=1}continue}
    j.fireT-=dt;j.mT-=dt;
    if(j.msls>0&&j.mT<=0&&dist<650&&Math.abs(q)<.6){j.msls--;j.mT=1;const a=j.ang;pb.push({kind:'msl',x:j.x,y:j.y,vx:Math.cos(a)*(j.v+80),vy:Math.sin(a)*(j.v+80),dmg:J.msl*mods.dmg,life:3,homing:1,turn:6,seek:900,acc:900,max:820,splash:45,col:'#fff',tgt:tg,air:1});SFX.play('missile',150)}
    if(dist<330&&Math.abs(q)<.3&&j.ammo>0&&j.fireT<=0){j.fireT=J.rate;j.ammo--;const a=j.ang+(R()-.5)*.05;pb.push({x:j.x+Math.cos(a)*10,y:j.y+Math.sin(a)*10,vx:Math.cos(a)*1100+j.vx*0,vy:Math.sin(a)*1100,dmg:J.dmg*mods.dmg,life:.45,col:'#ffe27a',air:1});SFX.play('heligun',80)}
-   if(j.bombs>0&&Math.hypot(tg.x-j.x,tg.y-j.y)<tg.f.r+60){j.bombs--;jbombs.push({x:j.x+Math.cos(j.ang)*40,y:j.y+Math.sin(j.ang)*40,t:.45,dmg:J.bomb*mods.dmg})}}}
+   if(j.dc>0&&Math.hypot(tg.x-j.x,tg.y-j.y)<tg.f.r+90){j.dc--;for(let q=0;q<2;q++)dcs.push({tg,x0:j.x,y0:j.y,tx:tg.x+tg.vx*.6+(R()-.5)*40,ty:tg.y+tg.vy*.6+(R()-.5)*40,t:-q*.1,fl:.3,sink:.5,dmg:J.dc*mods.dmg})}
+   if(j.bombs>0&&!(tg.under>0)&&Math.hypot(tg.x-j.x,tg.y-j.y)<tg.f.r+60){j.bombs--;jbombs.push({x:j.x+Math.cos(j.ang)*40,y:j.y+Math.sin(j.ang)*40,t:.45,dmg:J.bomb*mods.dmg})}}}
  for(const bm of jbombs){bm.t-=dt;if(bm.t<=0&&!bm.done){bm.done=1;SFX.play('boom',80);for(const e of foes)if(!e.dead&&!(e.under>0)&&Math.hypot(e.x-bm.x,e.y-bm.y)<e.f.r+65)hitFoe(e,bm.dmg);burst(bm.x,bm.y,'#ffb347',26,220,4);burst(bm.x,bm.y,'#fff',12,150,3);parts.push({x:bm.x,y:bm.y,vx:0,vy:0,life:.5,col:'#fff',sz:0,ring:1});shake=Math.max(shake,4)}}
  jbombs=jbombs.filter(bm=>!bm.done);
  if(s.heli&&P.heli&&P.heli.hp<=0){const h=P.heli;h.down-=dt;if(h.down<=0){h.hp=h.max;h.x=P.x;h.y=P.y;h.vx=h.vy=0;parts.push({x:h.x,y:h.y,vx:0,vy:0,life:.5,col:'#fff',sz:0,ring:1})}}
@@ -716,13 +717,14 @@ function update(dt){
   else if(f.ai==='chase'){mx=d>rg*.5?nx:-nx*.3;my=d>rg*.5?ny:-ny*.3;mx+=-ny*.3*e.orb;my+=nx*.3*e.orb}
   else{const k=f.ai==='keep'?1.4:1;const rad=d>rg*1.1?1:d<rg*.75?-k:0;mx=nx*rad-ny*.85*e.orb;my=ny*rad+nx*.85*e.orb}
   if(R()<dt*.25)e.orb*=-1;
-  const sp=f.spd*(e.type==='boss'?(d>450?3:1):d>900?2:1)*(e.frenzy>0?1.6:1)*(e.slowT>0?.4:1);if(e.slowT>0)e.slowT-=dt;e.vx+=(mx*sp-e.vx)*Math.min(1,dt*2.5);e.vy+=(my*sp-e.vy)*Math.min(1,dt*2.5);
+  const sp=f.spd*(e.type==='boss'?(d>450?3:1):d>900?2:1)*(e.frenzy>0?1.6:1)*(e.slowT>0?.4:1)*(e.stunT>0?0:1);if(e.slowT>0)e.slowT-=dt;e.vx+=(mx*sp-e.vx)*Math.min(1,dt*2.5);e.vy+=(my*sp-e.vy)*Math.min(1,dt*2.5);
+  if(e.stunT>0){e.stunT-=dt;e.vx*=Math.max(0,1-dt*6);e.vy*=Math.max(0,1-dt*6);e.chg=0;e.tel=0}
   if(e.type==='boss'){
    for(const k of['pull','mirror','under','cloak','frenzy','regen','tel','chg','armor'])if(e[k]>0)e[k]-=dt;
    if(e.pull>0&&!(P.dive>0)){P.x-=nx*150*dt;P.y-=ny*150*dt;if(R()<dt*40){const a=R()*TAU,rr=e.f.r+40+R()*160;parts.push({x:e.x+Math.cos(a)*rr,y:e.y+Math.sin(a)*rr,vx:-Math.sin(a)*120,vy:Math.cos(a)*120,life:.9,col:'#fff',sz:3,w:1})}}
    if(e.tel>0){e.vx*=.85;e.vy*=.85}
    if(e.chg>0){e.vx=e.cdx*950;e.vy=e.cdy*950}
-   e.abT-=dt;if(e.abT<=0){ABF[AB[e.ab[e.abI++%e.ab.length]].id](e);e.abT=e.final?2.6:4.8}
+   if(!(e.stunT>0))e.abT-=dt;if(e.abT<=0){ABF[AB[e.ab[e.abI++%e.ab.length]].id](e);e.abT=e.final?2.6:4.8}
   }
   // dodge incoming fire
   e.dodgeT-=dt;
@@ -733,7 +735,7 @@ function update(dt){
   e.shT-=dt;if(e.shT<=0&&e.type!=='boss')e.sh=Math.min(e.maxsh,e.sh+e.maxsh*.2*dt);
   if(d<f.r+SHIPS[P.ship].r&&!(P.dive>0)&&!(e.under>0)){if(isMax('colossus'))hitFoe(e,250*mods.dmg*dt);hitPlayer(30*dt*(1+level*.1)*(e.chg>0?5:1)*(isMax('colossus')?.3:1));P.vx-=nx*40;P.vy-=ny*40}
   e.fireT-=dt;
-  if(e.fireT<=0&&d<rg*1.5&&!(P.dive>0)&&!(P.cloak>0)&&!(e.under>0)&&!(e.tel>0)){
+  if(e.fireT<=0&&d<rg*1.5&&!(P.dive>0)&&!(P.cloak>0)&&!(e.stunT>0)&&!(e.under>0)&&!(e.tel>0)){
    e.fireT=f.rate*(.8+R()*.4)*(e.frenzy>0?.4:1);e.vol++;if(d<700)SFX.play('enemyshot',140);
    let TX=P.x,TY=P.y,TVX=P.vx,TVY=P.vy,TD=d;const hh=P.heli;if(hh&&hh.hp>0){const hd=Math.hypot(hh.x-e.x,hh.y-e.y);if(hd<d){TX=hh.x;TY=hh.y;TVX=hh.vx;TVY=hh.vy;TD=hd}}
    const t=TD/f.bs,lx=TX+TVX*t*.8-e.x,ly=TY+TVY*t*.8-e.y,aa=Math.atan2(ly,lx);if(d<900)parts.push({x:e.x+Math.cos(aa)*f.r*1.1,y:e.y+Math.sin(aa)*f.r*1.1,vx:e.vx,vy:e.vy,life:.08,col:'#ffd27a',sz:10});
@@ -834,6 +836,7 @@ function draw(){
   cx.globalAlpha=1;
   if(e.mirror>0){cx.strokeStyle='rgba(255,214,94,.9)';cx.lineWidth=4;cx.beginPath();cx.arc(e.x,e.y,e.f.r*1.5,0,TAU);cx.stroke()}
   if(e.frenzy>0){cx.strokeStyle='rgba(255,60,60,.6)';cx.lineWidth=3;cx.beginPath();cx.arc(e.x,e.y,e.f.r*1.3+Math.sin(tm*20)*3,0,TAU);cx.stroke()}
+  if(e.stunT>0){cx.strokeStyle=`rgba(170,205,255,${.6+R()*.4})`;cx.lineWidth=2;cx.beginPath();const R0=e.f.r*1.3;for(let q=0;q<=14;q++){const a=q/14*TAU,rr=R0+(R()-.5)*10;q?cx.lineTo(e.x+Math.cos(a)*rr,e.y+Math.sin(a)*rr):cx.moveTo(e.x+Math.cos(a)*rr,e.y+Math.sin(a)*rr)}cx.stroke();cx.font='700 11px "Chakra Petch",sans-serif';cx.textAlign='center';cx.fillStyle='#cfe0ff';cx.fillText(`STUNNED ${Math.ceil(e.stunT)}`,e.x,e.y+e.f.r+18)}
   if(e.slowT>0){cx.strokeStyle='rgba(190,235,255,.85)';cx.lineWidth=3;cx.setLineDash([4,5]);cx.beginPath();cx.arc(e.x,e.y,e.f.r*1.35,0,TAU);cx.stroke();cx.setLineDash([])}
   if(e.armor>0){cx.strokeStyle='rgba(210,218,230,.95)';cx.lineWidth=5;cx.setLineDash([10,6]);cx.beginPath();cx.arc(e.x,e.y,e.f.r*1.6,tm*2,tm*2+TAU);cx.stroke();cx.setLineDash([])}
   if(e.sh>0&&(e.shHit>0||e.type==='boss')){cx.strokeStyle=`rgba(160,210,255,${e.shHit>0?.8:.35})`;cx.lineWidth=2;cx.beginPath();cx.arc(e.x,e.y,e.f.r*1.5,0,TAU);cx.stroke()}
@@ -846,7 +849,7 @@ function draw(){
   else if(P.cloak>0){cx.globalAlpha=.3;drawShip(cx,s.poly,P.x,P.y,P.ang,pr,s.col,0,P.tur,kindOf(s),s.turrets,P.recoil);cx.globalAlpha=1}
   else if(P.ram>0||!(P.inv>0&&Math.floor(P.inv*20)%2))drawShip(cx,s.poly,P.x,P.y,P.ang,pr,s.col,0,P.tur,kindOf(s),s.turrets,P.recoil);
   if(P.jets)for(const j of P.jets){if(j.st!=='deck')continue;cx.save();cx.translate(j.x,j.y);cx.rotate(j.ang);cx.fillStyle='#8f98a1';cx.beginPath();cx.moveTo(1.5,-1);cx.lineTo(-4.5,-8);cx.lineTo(-6.5,-8);cx.lineTo(-4.5,-1);cx.lineTo(-4.5,1);cx.lineTo(-6.5,8);cx.lineTo(-4.5,8);cx.lineTo(1.5,1);cx.closePath();cx.fill();cx.fillStyle='#a9b1b9';cx.fillRect(-8,-1.6,18,3.2);cx.restore()}
-  if(mods.refits>=5&&!(P.dive>0)&&!(P.cloak>0)){cx.save();cx.translate(P.x,P.y);cx.rotate(P.ang);hullPath(cx,s.poly,pr*1.04);cx.strokeStyle=`rgba(255,214,94,${.75+Math.sin(tm*5)*.25})`;cx.lineWidth=2.5;cx.stroke();cx.restore()}
+  if(mods.refits>=10&&!(P.dive>0)&&!(P.cloak>0)){cx.save();cx.translate(P.x,P.y);cx.rotate(P.ang);hullPath(cx,s.poly,pr*1.04);cx.strokeStyle=`rgba(255,214,94,${.75+Math.sin(tm*5)*.25})`;cx.lineWidth=2.5;cx.stroke();cx.restore()}
   if(P.dome>0){cx.fillStyle=`rgba(245,215,110,${P.domeHit>0?.35:.16})`;cx.strokeStyle='rgba(255,230,140,.9)';cx.lineWidth=3;cx.beginPath();cx.arc(P.x,P.y,pr*2.1,0,TAU);cx.fill();cx.stroke()}
   if(P.sh>1){cx.strokeStyle=`rgba(160,210,255,${.15+.4*P.sh/P.maxsh})`;cx.lineWidth=1.5;cx.beginPath();cx.arc(P.x,P.y,pr*1.85,0,TAU);cx.stroke()}}
  if(P.heli&&SHIPS[P.ship].heli&&state!=='dead'&&P.heli.hp<=0){cx.font='700 12px "Chakra Petch",sans-serif';cx.textAlign='center';cx.lineWidth=3;cx.strokeStyle='rgba(0,0,0,.6)';const tx=`Helicopter back in ${Math.ceil(P.heli.down)}`;cx.strokeText(tx,P.x,P.y-SHIPS[P.ship].r*2.6);cx.fillStyle='#ffd65e';cx.fillText(tx,P.x,P.y-SHIPS[P.ship].r*2.6)}
