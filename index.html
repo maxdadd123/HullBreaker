@@ -136,14 +136,14 @@ p{margin:0 auto 18px;max-width:52ch;color:#c4cff0}
   <button class="go" id="start">Launch</button>
   <div id="hangar"><div class="hgh"><b>Hangar</b><span id="coinBal"></span></div><div class="hrow" id="hrow"></div><div class="hgh"><b>Paint shop</b><span class="hsub">Camo skins for every ship</span></div><div class="hrow" id="srow"></div><div class="hgh"><b>Attachments</b><span class="hsub">Fit as many as you like</span></div><div class="hrow" id="arow"></div><small class="hnote">Sunk ships drop gold coins. Spend them on new starter ships, camo skins and attachments. Coins are saved on this device.</small></div>
   <div class="rot">Tip: turn your phone sideways to play in landscape.</div>
-  <div class="keys">A boss fight starts every 5 levels: 200 different bosses, each with its own ability. Beat the final boss at level 1000 to complete the game.</div>
+  <div class="keys">A boss fight starts every 5 levels: 40 different bosses, each with its own ability. Beat the final boss at level 200 to complete the game.</div>
   <div class="keys">Level 2 takes 1 kill, level 3 takes 2 more, level 4 takes 3 more, and so on. Enemy levels are colour-coded: green weaker, white even, yellow to red stronger.</div>
   <div class="keys">Touch: left thumb steers, right thumb aims and fires. Your guns only fire while you aim. Torpedoes and missiles home in on whatever you're aiming at. Turn your phone sideways for the widest view. DASH gives a burst of speed straight ahead. Submarines get DIVE instead, which takes them underwater where shells and rams can't touch them. Missile and torpedo ships get a fire button that reloads after each salvo.<br>Computer: WASD or arrows to sail, hold the left mouse button to aim and fire at the cursor, Space to dash (or dive in a submarine), E to fire torpedoes or missiles, P to pause.</div>
   <div class="keys" id="best"></div>
 </div></div>
 <div class="ov" id="pick"><div class="panel">
   <h2 id="pickT">Level up</h2>
-  <p>Choose a new ship or upgrade the one you have (up to 10 times; the 10th turns it into a MAX ship). A new ship starts from Mk I: upgrades don't carry over. Any choice fully repairs you.</p>
+  <p>Choose a new ship or upgrade the one you have (up to 10 times; the 10th turns it into a MAX ship). Switching ships carries over half your upgrades (5 of 10 at most). Any choice fully repairs you.</p>
   <div class="cards" id="cards"></div>
 </div></div>
 <div class="ov" id="dead"><div class="panel">
@@ -153,7 +153,7 @@ p{margin:0 auto 18px;max-width:52ch;color:#c4cff0}
 </div></div>
 <div class="ov" id="won"><div class="panel">
   <h1 style="color:var(--xp);text-shadow:0 3px 0 #6b4b00,0 0 30px #ffd65e88">GAME COMPLETE</h1>
-  <p>You reached level 1000 and sank all 200 bosses, including Hullbreaker Prime. You are Fleet Admiral of the seas.</p>
+  <p>You reached level 200 and sank all 40 bosses, including Hullbreaker Prime. You are Fleet Admiral of the seas.</p>
   <div class="stats" id="wonStats"></div>
   <button class="go" id="again2">Play again</button>
 </div></div>
@@ -357,6 +357,7 @@ const FOES={
 };
 
 const HULL={dart:[1.25,.42],viper:[1.45,.36],bulwark:[1.15,.62],hornet:[1.25,.5],tempest:[1.2,.56],lancer:[1.6,.33],warden:[1.15,.64],leviathan:[1.35,.6],phantom:[1.5,.34],dread:[1.3,.7],striker:[1.35,.4],harpoon:[1.4,.45],trident:[1.35,.58],arsenal:[1.3,.66],colossus:[1.35,.72],ptboat:[1.6,.32],corvette:[1.4,.42],gunboat:[1.15,.55],frigate:[1.45,.42],carrier:[1.6,.42],osprey:[1.45,.5],aegis:[1.25,.55],hunter:[1.5,.38],specter:[1.55,.34],storm:[1.35,.48],icebreaker:[1.3,.58],fury:[1.4,.44],vortex:[1.3,.52],raider:[1.45,.38],pelican:[1.1,.62],monitor:[1.2,.64],sovereign:[1.55,.52],seahawk:[1.4,.4],corsair:[1.35,.46],hydra:[1.3,.55],valkyrie:[1.55,.36],emperor:[1.55,.55],patrol:[1.5,.34],cutter:[1.25,.5],junk:[1.05,.62],tboat:[1.55,.32],fighter:[1.3,.42],gunboat:[1.15,.58],sniper:[1.55,.34],brute:[1.1,.72],boss:[1.35,.5],drone:[1.1,.6],decoy:[1.35,.5]};
+for(const k of['leviathan','dread','sovereign','emperor','colossus','titan','behemoth','trident']){const b=SHIPS[k];b.hp=Math.round(b.hp*1.3);b.sh=Math.round(b.sh*1.3);b.spd=Math.round(b.spd*1.1)}
 Object.assign(HULL,{titan:[1.5,.62],reaper:[1.55,.36],inferno:[1.4,.5],goliath:[1.6,.44],thunder:[1.45,.48],nightfall:[1.55,.34],bastion:[1.25,.66],oblivion:[1.5,.44],behemoth:[1.55,.6],apocalypse:[1.4,.55],esub:[1.4,.4]});
 for(const k in SHIPS)SHIPS[k].poly=SHIPS[k].sub?subPoly(1.45,.36):boat(...HULL[k]);for(const k in FOES)FOES[k].poly=boat(...HULL[k]);FOES.esub.poly=subPoly(1.45,.32);
 FOES.fighter.col='#d64545';FOES.gunboat.col='#e08a2e';FOES.sniper.col='#9a5ed6';FOES.brute.col='#6b7480';FOES.boss.col='#3d4554';
@@ -397,7 +398,7 @@ const AB=[
  ['sweep','Gatling Queen','Spinning','Gatling','Sweeping streams of fire']
 ].map(([id,title,adj,noun,desc])=>({id,title,adj,noun,desc}));
 function bossDef(n){
- if(n>=200)return{name:'Hullbreaker Prime',ab:AB.map((_,i)=>i),final:1};
+ if(n>=40)return{name:'Hullbreaker Prime',ab:AB.map((_,i)=>i),final:1};
  if(n<=20)return{name:AB[n-1].title,ab:[n-1]};
  let c=n-21;for(let i=0;i<20;i++)for(let j=i+1;j<20;j++)if(c--===0)return{name:`${AB[i].adj} ${AB[j].noun}`,ab:[i,j]};
 }
@@ -434,14 +435,14 @@ function startBoss(){
  bossDone[level]=1;const n=level/5,def=bossDef(n);SFX.play('bosshorn');
  for(const o of foes){burst(o.x,o.y,'#fff',12,140,2);parts.push({x:o.x,y:o.y,vx:0,vy:0,life:.5,col:'#fff',sz:0,ring:1})}
  foes=[];eb=[];zones=[];sched=[];
- spawn('boss');const e=boss,hue=(n*47)%360;e.lv=Math.min(e.lv,1000);
+ spawn('boss');const e=boss,hue=(n*47)%360;e.lv=Math.min(e.lv,200);
  Object.assign(e.f,{name:def.name,col:def.final?'#1b1e26':`hsl(${hue} 38% 42%)`,poly:boat(1.2+(n*7%5)*.07,.45+(n*3%4)*.06),r:def.final?64:44+(n%4)*4});
  const hm=1+n*.04+(def.final?4:0);e.hp*=hm;e.maxhp*=hm;e.sh*=hm;e.maxsh*=hm;
  Object.assign(e,{ab:def.ab,abI:0,abT:3,final:def.final,n});
- banner(def.final?'FINAL BOSS':`BOSS ${n} OF 200`,def.name,def.final?'Uses every boss ability':def.ab.map(i=>AB[i].desc).join(' · '),4);
+ banner(def.final?'FINAL BOSS':`BOSS ${n} OF 40`,def.name,def.final?'Uses every boss ability':def.ab.map(i=>AB[i].desc).join(' · '),4);
 }
 function win(){
- state='won';SFX.play('win');best=1000;try{localStorage.setItem('hb_best',best)}catch(e){}
+ state='won';SFX.play('win');best=200;try{localStorage.setItem('hb_best',best)}catch(e){}
  const m=Math.floor(time/60),s2=String(Math.floor(time%60)).padStart(2,'0');
  $('wonStats').innerHTML=[['Kills',kills],['Coins',`+${runCoins}`],['Ship',shipLabel()],['Time',`${m}:${s2}`]].map(([a,b])=>`<div><b>${b}</b>${a}</div>`).join('');
  setTimeout(()=>$('won').classList.add('on'),1500);
@@ -525,7 +526,7 @@ const showBest=()=>$('best').textContent=best?`Best: level ${best}`:'';showBest(
 function applyShip(k){const s=SHIPS[k];P.ship=k;P.dive=0;P.diveT=0;P.spT=0;P.dome=P.cloak=P.over=P.ram=P.dcT=0;P.twin=null;P.mxT=0;P.jets=s.jets?[...Array(s.jets.n+mods.refits+(k==='carrier'&&mods.refits>=10&&mods.maxAb==='sig'?2:0))].map((_,i)=>({st:'deck',t:.4+i*.7,x:P.x,y:P.y,ang:P.ang,v:0,hp:s.jets.hp*mods.hp,ammo:s.jets.ammo,bombs:1,msls:2,dc:1,mT:0,fireT:0,slot:i,hitT:0})):null;const hm2=(k==='osprey'&&mods.refits>=10&&mods.maxAb==='sig')?2:1;P.helis=s.heli?[...Array(Math.min(4,1+mods.refits))].map((_,hi)=>({x:P.x-30-hi*14,y:P.y,vx:0,vy:0,ang:P.ang,rot:0,orb:hi*1.57,off:(hi-1.5)*26,fireT:0,rkT:1,hp:240*mods.hp*hm2,max:240*mods.hp*hm2,down:0,hitT:0})):[];P.maxhp=s.hp*mods.hp;P.maxsh=s.sh*mods.hp*(mxHas('battery')?2:1);P.hp=P.maxhp;P.sh=P.maxsh}
 function reset(){
  mods={dmg:1,hp:1,cd:1,refits:0,maxAb:null};P={x:0,y:0,vx:0,vy:0,ang:-Math.PI/2,fireT:0,dashT:0,inv:1.5,shT:0};applyShip(starter);runCoins=0;coinArr=[];
- foes=[];pb=[];eb=[];parts=[];pick=[];cam={x:-W/2,y:-H/2};shake=0;level=1;xp=0;kills=0;time=0;spawnT=1;pending=0;bonus=0;frag=[];dcs=[];bolts=[];vort=null;jbombs=[];HL.clear();bossDone={};boss=null;zones=[];sched=[];$('banner').hidden=true;
+ foes=[];pb=[];eb=[];parts=[];pick=[];cam={x:-W/2,y:-H/2};shake=0;nWas=0;level=1;xp=0;kills=0;time=0;spawnT=1;pending=0;bonus=0;frag=[];dcs=[];bolts=[];vort=null;jbombs=[];HL.clear();bossDone={};boss=null;zones=[];sched=[];$('banner').hidden=true;
 }
 function spawn(type){
  const lv=type==='boss'?level+2:Math.max(1,level+[-2,-1,-1,0,0,0,1,1,2,3][R()*10|0]),k=lv-1,b0=FOES[type],sz=type==='boss'?1+.03*k:1.35*(k===0?1.15:k===1?1.2:Math.min(1.75,Math.max(1.2,.8+.07*k)))*(.88+R()*.27),f={...b0,r:b0.r*sz,spd:b0.spd*Math.min(2,1+.05*k),rate:b0.rate/Math.min(2.5,1+.04*k),bs:b0.bs*Math.min(1.8,1+.03*k)},sc=1+.22*k,a=R()*TAU,d=Math.max(W,H)*.65+120;
@@ -556,7 +557,7 @@ function hitFoe(e,d){
    zones=[];sched=[];eb=eb.filter(b=>b.kind!=='mine');
    if(e.final){win();return}
    SFX.play('victory');banner('BOSS DEFEATED',e.f.name,'Level up + 2 bonus upgrades!',3);xp=Math.max(xp,need());pending+=2;bonus+=2;P.hp=P.maxhp;P.sh=P.maxsh}
-  while(xp>=need()&&level<1000&&!boss){xp-=need();level++;pending++}
+  while(xp>=need()&&level<200&&!boss){xp-=need();level++;pending++}
  }
 }
 function hitPlayer(d){
@@ -587,18 +588,18 @@ function openPick(){
   return `<button class="card" data-k="${k}"><canvas data-k="${k}"></canvas><h3 data-n="${pool.indexOf(k)+1}">${s.name}<small>Tier ${s.tier}</small></h3><p>${s.desc}</p>${s.sp||s.dc||s.heli||s.jets?`<p class="sp">${spText(s)}</p>`:''}<div class="st" style="--c:${s.col}">
   <span>Hull</span><b style="--v:${clamp((s.hp+s.sh)/1240*100,8,100)}%"></b><span>Speed</span><b style="--v:${s.spd/380*100}%"></b><span>Firepower</span><b style="--v:${clamp(dps/maxDps*100,8,100)}%"></b></div></button>`};
  const cur=SHIPS[P.ship];
- const MAXUP=10,up=mods.refits,warn=up?`<p class="sp">Starts at Mk I: your ${cur.name}'s ${up} upgrade${up>1?'s':''} won't carry over.</p>`:'';
+ const MAXUP=10,up=mods.refits,warn=up>1?`<p class="sp">Starts at Mk ${roman(Math.floor(up/2)+1)}: keeps ${Math.floor(up/2)} of your ${up} upgrades.</p>`:up?`<p class="sp">Starts at Mk I: 1 upgrade is too few to carry over.</p>`:'';
  $('cards').innerHTML=pool.map(card).join('').replace(/<\/div><\/button>/g,'</div>'+warn+'</button>')+(up<MAXUP
   ?`<button class="card" data-k="refit"><canvas data-k="${P.ship}"></canvas><h3 data-n="${pool.length+1}">${up===MAXUP-1?`Become ${MAXS[P.ship][0]}`:`Upgrade to Mk ${roman(up+2)}`}<small>${up===MAXUP-1?'MAX ship':'Keep '+cur.name}</small></h3>${up===MAXUP-1?`<p>Final upgrade: your ${cur.name} becomes a ${MAXS[P.ship][0]}-class MAX ship.</p><p class="sp">Then choose 1 of 4 MAX abilities, such as ${MAXS[P.ship][1]}: ${MAXS[P.ship][2]}</p>`:`<p>+15% damage, +10% hull, 6% faster guns and 2% faster torpedo and missile reloads for this ship. Upgrade ${up+1} of ${MAXUP}.</p>${cur.sp&&cur.sp.k==='msl'?'<p class="sp">+1 missile per salvo</p>':''}${cur.sub&&(up+1)%2===0?'<p class="sp">+1 torpedo per salvo</p>':''}${cur.jets?'<p class="sp">+1 fighter jet</p>':''}${cur.heli&&up+2<=4?'<p class="sp">+1 helicopter</p>':''}${cur.sp&&cur.sp.k==='chain'?'<p class="sp">+1s lightning stun</p>':''}`}<div class="st" style="--c:var(--xp)"><span>Upgrades</span><b style="--v:${(up+1)/MAXUP*100}%"></b></div></button>`
   :`<button class="card" data-k="keep"><canvas data-k="${P.ship}"></canvas><h3 data-n="${pool.length+1}">Keep ${MAXS[P.ship][0]}<small>MAX ship</small></h3><p>${maxAbText()} Keep it and take a full repair.</p><div class="st" style="--c:var(--xp)"><span>Upgrades</span><b style="--v:100%"></b></div></button>`);
- $('pickT').textContent=bonus>0?`Boss reward · ${bonus} bonus pick${bonus>1?'s':''}`:`Level ${level} of 1000`;
+ $('pickT').textContent=bonus>0?`Boss reward · ${bonus} bonus pick${bonus>1?'s':''}`:`Level ${level} of 200`;
  $('pick').classList.add('on');
  for(const c of $('cards').querySelectorAll('canvas')){const w=c.clientWidth,h=c.clientHeight,d=Math.min(2,devicePixelRatio||1);c.width=w*d;c.height=h*d;const g=c.getContext('2d');g.scale(d,d);const s=SHIPS[c.dataset.k];drawShip(g,s.poly,w/2,h/2,0,Math.min(30,26*s.r/20),s.col,0,-.3,kindOf(s),s.turrets)}
 }
 $('cards').addEventListener('click',ev=>{
  const b=ev.target.closest('.card');if(!b||state!=='pick')return;SFX.play('select');const k=b.dataset.k,ab=b.dataset.ab;
  if(ab){mods.maxAb=ab;applyShip(P.ship);SFX.play('victory');banner('MAX SHIP',MAXS[P.ship][0]+' class',maxAbText(),4)}
- else if(k==='refit'&&mods.refits<10){mods.dmg*=1.15;mods.hp*=1.1;mods.cd*=.98;mods.fr=(mods.fr||1)*.94;mods.refits++;applyShip(P.ship);if(mods.refits===10){openMaxPick();return}}else if(k==='keep'||k==='refit')applyShip(P.ship);else{mods={dmg:1,hp:1,cd:1,refits:0,maxAb:null};applyShip(k)}
+ else if(k==='refit'&&mods.refits<10){mods.dmg*=1.15;mods.hp*=1.1;mods.cd*=.98;mods.fr=(mods.fr||1)*.94;mods.refits++;applyShip(P.ship);if(mods.refits===10){openMaxPick();return}}else if(k==='keep'||k==='refit')applyShip(P.ship);else{const kp=Math.floor(mods.refits/2);mods={dmg:1.15**kp,hp:1.1**kp,cd:.98**kp,fr:.94**kp,refits:kp,maxAb:null};applyShip(k)}
  pending--;if(bonus>0)bonus--;P.inv=1.5;eb.length=0;$('pick').classList.remove('on');state='play';
 });
 
@@ -660,7 +661,7 @@ function drawShip(g,poly,x,y,ang,r,col,fl,tur,kind,nt,rc,cos){
  g.restore();
 }
 function update(dt){
- time+=dt;const s=SHIPS[P.ship];
+ time+=dt;{const nk=nightK()>.5?1:0;if(nk!==nWas){nWas=nk;toast(nk?'Night falls: only your searchlight and the minimap show enemies. Aim to sweep the light.':'Dawn breaks.')}}const s=SHIPS[P.ship];
  // input
  let ix=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),iy=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);
  if(joy){const dx=joy.x-joy.x0,dy=joy.y-joy.y0,l=Math.hypot(dx,dy);if(l>6){const m=Math.min(1,l/55);ix=dx/l*m;iy=dy/l*m}}
@@ -893,6 +894,20 @@ function drawMini(){if(!P||!(state==='play'||state==='pick'||state==='paused'))r
  cx.fillStyle='#ffd65e';for(const c of coinArr)cx.fillRect(mx+(c.x-P.x)*sc-1,my+(c.y-P.y)*sc-1,2,2);
  for(const e of foes){if(e.dead)continue;const x=clamp(mx+(e.x-P.x)*sc,x0+3,x0+m-3),y=clamp(my+(e.y-P.y)*sc,y0+3,y0+m-3),bs=e.type==='boss';cx.globalAlpha=e.under>0||e.cloak>0?.35:1;cx.fillStyle=bs?'#ff3d8b':'#ff4d4d';cx.beginPath();cx.arc(x,y,bs?4.5:2.6,0,TAU);cx.fill()}
  cx.globalAlpha=1;cx.translate(mx,my);cx.rotate(P.ang);cx.fillStyle='#fff';cx.beginPath();cx.moveTo(6,0);cx.lineTo(-4,-4);cx.lineTo(-2,0);cx.lineTo(-4,4);cx.closePath();cx.fill();cx.restore()}
+const NCYC=150,nightK=()=>{const t=(time||0)%NCYC;return t<70?0:t<85?(t-70)/15:t<135?1:1-(t-135)/15};
+let nC=null,nX=null,nWas=0,beamA=0;
+function drawNight(){const k=nightK();if(k<=.01||!P)return;const d=Math.min(2,devicePixelRatio||1);if(!nC){nC=document.createElement('canvas');nX=nC.getContext('2d')}if(nC.width!==cv.width||nC.height!==cv.height){nC.width=cv.width;nC.height=cv.height}
+ const g=nX;g.setTransform(d,0,0,d,0,0);g.globalCompositeOperation='source-over';g.clearRect(0,0,W,H);g.fillStyle=`rgba(2,8,24,${.94*k})`;g.fillRect(0,0,W,H);g.globalCompositeOperation='destination-out';
+ const px=P.x-cam.x,py=P.y-cam.y,want=P.man!=null?P.man:P.ang;let q=((want-beamA+Math.PI*3)%TAU)-Math.PI;beamA+=q*.25;
+ const hal=g.createRadialGradient(px,py,25,px,py,165);hal.addColorStop(0,'rgba(0,0,0,1)');hal.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=hal;g.beginPath();g.arc(px,py,165,0,TAU);g.fill();
+ const lit=state!=='dead'&&!(P.dive>0),L=760,hw=.3;
+ if(lit){const gr=g.createRadialGradient(px,py,20,px,py,L);gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(.7,'rgba(0,0,0,.95)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.beginPath();g.moveTo(px,py);g.arc(px,py,L,beamA-hw,beamA+hw);g.closePath();g.fill()}
+ for(const h of heals(P.x,P.y,Math.max(W,H))){if(time<h.until)continue;const x=h.x-cam.x,y=h.y-cam.y,gg=g.createRadialGradient(x,y,4,x,y,46);gg.addColorStop(0,'rgba(0,0,0,.9)');gg.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gg;g.beginPath();g.arc(x,y,46,0,TAU);g.fill()}
+ for(const pp of parts){if(pp.w||pp.ring||pp.smoke||!pp.col||pp.col[0]!=='#'||pp.sz<3)continue;if(!/^#ff/.test(pp.col))continue;const x=pp.x-cam.x,y=pp.y-cam.y;g.fillStyle=`rgba(0,0,0,${Math.min(.8,pp.life)})`;g.beginPath();g.arc(x,y,pp.sz*3,0,TAU);g.fill()}
+ cx.save();cx.setTransform(1,0,0,1,0,0);cx.drawImage(nC,0,0);cx.restore();
+ if(lit){cx.save();cx.globalCompositeOperation='lighter';const gr=cx.createRadialGradient(px,py,20,px,py,L);gr.addColorStop(0,`rgba(255,240,190,${.1*k})`);gr.addColorStop(1,'rgba(255,240,190,0)');cx.fillStyle=gr;cx.beginPath();cx.moveTo(px,py);cx.arc(px,py,L,beamA-hw,beamA+hw);cx.closePath();cx.fill();cx.restore()}
+ cx.save();cx.translate(-cam.x,-cam.y);for(const b of eb){if(b.kind==='mine')continue;const x=b.x-cam.x,y=b.y-cam.y;if(x<-20||y<-20||x>W+20||y>H+20)continue;cx.fillStyle=b.kind==='torp'?'rgba(255,90,90,.9)':'rgba(255,150,90,.95)';cx.beginPath();cx.arc(b.x,b.y,b.kind?3.5:2.4,0,TAU);cx.fill();cx.fillStyle='rgba(255,120,70,.25)';cx.beginPath();cx.arc(b.x,b.y,7,0,TAU);cx.fill()}cx.restore();
+ cx.fillStyle=`rgba(225,235,255,${.85*k})`;cx.font='700 12px "Chakra Petch",sans-serif';cx.textAlign='center';cx.fillText('NIGHT',W/2,22)}
 function draw(){
  cx.clearRect(0,0,W,H);
  const tm=performance.now()/1000;
@@ -972,7 +987,8 @@ function draw(){
   shell(b,b.r*.75+.8,b.slow?'rgba(150,225,255,':b.col==='#ffd65e'?'rgba(255,214,94,':'rgba(255,95,55,',b.slow?'#9fb8c4':'#3d3f44',.04)}
  for(const p of parts){if(p.w)continue;cx.globalAlpha=Math.max(0,Math.min(1,p.life*1.5))*(p.a||1);if(p.ring){cx.strokeStyle='#fff';cx.lineWidth=2;cx.beginPath();cx.arc(p.x,p.y,4+(.5-p.life)*22,0,TAU);cx.stroke()}else{cx.fillStyle=p.col;cx.beginPath();cx.arc(p.x,p.y,p.smoke?p.sz*(1+(1.8-p.life)*.9)/1.6:p.sz/1.6,0,TAU);cx.fill()}}
  cx.globalAlpha=1;cx.restore();
- for(const e of foes){const x=e.x-cam.x,y=e.y-cam.y;if(x>0&&x<W&&y>0&&y<H)continue;const m=22,px=clamp(x,m,W-m),py=clamp(y,m+70,H-m),a=Math.atan2(y-py,x-px);cx.save();cx.translate(px,py);cx.rotate(a);cx.fillStyle=e.type==='boss'?'#ff3d8b':'#ff4d4d';cx.strokeStyle='#fff';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(11,0);cx.lineTo(-7,7);cx.lineTo(-7,-7);cx.closePath();cx.fill();cx.stroke();cx.restore()}
+ drawNight();
+ if(nightK()<.5)for(const e of foes){const x=e.x-cam.x,y=e.y-cam.y;if(x>0&&x<W&&y>0&&y<H)continue;const m=22,px=clamp(x,m,W-m),py=clamp(y,m+70,H-m),a=Math.atan2(y-py,x-px);cx.save();cx.translate(px,py);cx.rotate(a);cx.fillStyle=e.type==='boss'?'#ff3d8b':'#ff4d4d';cx.strokeStyle='#fff';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(11,0);cx.lineTo(-7,7);cx.lineTo(-7,-7);cx.closePath();cx.fill();cx.stroke();cx.restore()}
  drawMini();
  if(state==='play'&&P.hp<P.maxhp*.6){let hb=null,hd=1e9;for(const h of heals(P.x,P.y,1600)){if(time<h.until)continue;const d=Math.hypot(h.x-P.x,h.y-P.y);if(d<hd){hd=d;hb=h}}
   if(hb){const x=hb.x-cam.x,y=hb.y-cam.y;if(!(x>0&&x<W&&y>0&&y<H)){const px=clamp(x,26,W-26),py=clamp(y,96,H-26),a=Math.atan2(y-py,x-px);cx.save();cx.translate(px,py);cx.fillStyle='#fff';cx.beginPath();cx.arc(0,0,13,0,TAU);cx.fill();cx.fillStyle='#1fbf6a';cx.fillRect(-7,-2.5,14,5);cx.fillRect(-2.5,-7,5,14);cx.rotate(a);cx.beginPath();cx.moveTo(22,0);cx.lineTo(14,-6);cx.lineTo(14,6);cx.fill();cx.restore()}}}
@@ -983,7 +999,7 @@ function draw(){
 }
 function hud(){
  $('hpb').style.width=Math.max(0,P.hp/P.maxhp*100)+'%';$('shb').style.width=(P.sh/P.maxsh*100)+'%';
- $('xpb').style.width=(xp/need()*100)+'%';$('lvl').textContent=shipLabel();const nk=need()-xp;$('coinTxt').textContent=coins;$('kills').textContent=`Lv ${level} · `+(boss?'boss fight!':level>=1000?'max level':`${nk} more kill${nk>1?'s':''}`);
+ $('xpb').style.width=(xp/need()*100)+'%';$('lvl').textContent=shipLabel();const nk=need()-xp;$('coinTxt').textContent=coins;$('kills').textContent=`Lv ${level} · `+(boss?'boss fight!':level>=200?'max level':`${nk} more kill${nk>1?'s':''}`);
  $('boss').hidden=!boss;if(boss)$('bossName').textContent=`${boss.f.name} · Lv ${boss.lv}`;if(boss)$('bossb').style.width=((boss.hp+boss.sh)/(boss.maxhp+boss.maxsh)*100)+'%';
  {const s=SHIPS[P.ship],dB=$('dash'),sB=$('spec');
   if(s.sub){dB.classList.add('dive');const cd=P.dive<=0&&P.diveT>0;dB.classList.toggle('cd',cd);dB.textContent=P.dive>0?'SURFACE '+Math.ceil(P.dive):cd?Math.ceil(P.diveT):'DIVE'}
